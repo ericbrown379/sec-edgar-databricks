@@ -4,14 +4,14 @@
 # Needs: the Databricks CLI, authenticated (`databricks auth login`), the bundle deployed
 # (`databricks bundle deploy`), and:
 #   SEC_USER_AGENT  "Your Name you@example.com"  (SEC fair-access rule: declare who you are)
-# Optional: SEC_CATALOG (default workspace), SEC_SCHEMA (default sec), TARGET (default dev),
+# Optional: SEC_CATALOG (default workspace), SEC_SCHEMA (default sec), TARGET (default prod),
 #           DATABRICKS_CONFIG_PROFILE to pick a CLI profile.
 set -euo pipefail
 
 : "${SEC_USER_AGENT:?set SEC_USER_AGENT to 'Your Name your@email' (SEC requires it)}"
 CATALOG="${SEC_CATALOG:-workspace}"
 SCHEMA="${SEC_SCHEMA:-sec}"
-TARGET="${TARGET:-dev}"
+TARGET="${TARGET:-prod}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VOL="dbfs:/Volumes/$CATALOG/$SCHEMA"
 TMP="$(mktemp -d)"

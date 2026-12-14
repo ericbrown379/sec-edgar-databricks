@@ -72,7 +72,10 @@ One row per `(ticker, period_end)`.
 1. Install and log in to the Databricks CLI:
    `brew tap databricks/tap && brew install databricks`, then
    `databricks auth login --host <your-workspace-url>`.
-2. Deploy the bundle: `databricks bundle deploy -t dev`.
+2. Deploy the bundle: `databricks bundle deploy -t prod` (or `-t dev` for a personal copy whose
+   job name is prefixed with your user). In the author's workspace, the prod job is bound to the
+   job that ran this pipeline before it became a bundle (`databricks bundle deployment bind`),
+   so deploys update that job in place and keep its run history.
 3. Set `SEC_USER_AGENT="Your Name you@example.com"`. SEC's fair-access policy requires a
    declared user agent.
 4. Run `scripts/refresh.sh`. It downloads the bulk file, uploads it to

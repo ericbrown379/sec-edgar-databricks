@@ -19,5 +19,9 @@ targets:
     mode: development
     default: true
 
+  # Bound to the job that already ran this pipeline (see README), so deploying updates it
+  # in place instead of creating a second job.
   prod:
     mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
