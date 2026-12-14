@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    sec_edgar_fundamentals:
+      name: sec_edgar_fundamentals
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        # Unzip SEC companyfacts.zip from the raw volume, parse each filer's JSON with an
+        # explicit MAP schema, explode to one row per XBRL fact.
+        - task_key: ingest_companyfacts
+          notebook_task:
+            notebook_path: ../src/01_ingest_companyfacts.py
+
+        # Point-in-time dedupe, discrete quarters from YTD cash flow, TTM, ratios,
+        # per-share values, then a Parquet export.
+        - task_key: fundamentals_quarterly
+          depends_on:
+            - task_key: ingest_companyfacts
+          notebook_task:
+            notebook_path: ../src/02_fundamentals_quarterly.py
+
+      # Serverless: no cluster block, tasks run on serverless jobs compute.

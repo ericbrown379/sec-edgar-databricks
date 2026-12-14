@@ -1,0 +1,13 @@
+[project]
+name = "sec-edgar-databricks"
+version = "0.1.0"
+description = "SEC EDGAR XBRL fundamentals for every US filer, built with PySpark on Databricks"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+# Databricks notebook globals
+builtins = ["spark", "dbutils", "display"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,23 @@
+# Declarative Automation Bundle for the SEC EDGAR fundamentals pipeline.
+# The workspace host is not committed: pass --profile, or set DATABRICKS_HOST.
+bundle:
+  name: sec_edgar_databricks
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that holds the schema, volumes and tables.
+    default: workspace
+  schema:
+    description: Schema for bronze_facts, dim_ticker and gold_fundamentals_quarterly.
+    default: sec
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+  prod:
+    mode: production
